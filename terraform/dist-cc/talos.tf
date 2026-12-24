@@ -57,6 +57,22 @@ data "talos_machine_configuration" "node" {
     ], each.value.role == "controlplane" ? concat([
       yamlencode({
         apiVersion = "v1alpha1"
+        kind       = "KubeFlannelCNIConfig"
+        "$patch"   = "delete"
+      }),
+      yamlencode({
+        apiVersion = "v1alpha1"
+        kind       = "KubeProxyConfig"
+        enabled    = false
+      }),
+      yamlencode({
+        apiVersion = "v1alpha1"
+        kind       = "KubeInlineManifestConfig"
+        name       = "cilium"
+        manifest   = data.helm_template.cilium.manifest
+      }),
+      yamlencode({
+        apiVersion = "v1alpha1"
         kind       = "VolumeConfig"
         name       = "ETCD"
         provisioning = {

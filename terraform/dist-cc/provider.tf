@@ -1,5 +1,9 @@
 terraform {
   required_providers {
+    helm = {
+      source  = "hashicorp/helm"
+      version = "~> 3.3.0"
+    }
     openstack = {
       source  = "terraform-provider-openstack/openstack"
       version = "~> 1.54.0"

@@ -76,6 +76,11 @@ variable "nodes" {
     error_message = "at least one node must have the controlplane role."
   }
 
+  validation {
+    condition     = length(var.nodes) <= 150
+    error_message = "Node addresses start at 10.242.0.50 and must stay below the LoadBalancer pool starting at 10.242.0.200."
+  }
+
   default = {
     "ccdist-01" = {
       role   = "controlplane"

@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: zerotier
+spec:
+  blocks:
+    - start: 10.242.0.200
+      stop: 10.242.0.250
+---
+apiVersion: cilium.io/v2alpha1
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: zerotier
+spec:
+  interfaces:
+    - "^zt[a-z0-9]+$"
+  loadBalancerIPs: true

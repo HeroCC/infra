@@ -5,3 +5,4 @@ resources:
   - https://github.com/fluxcd/flux2/releases/download/v2.9.6/install.yaml
   - flux-system/gotk-sync.yaml
   - cluster-secrets.sops.yaml
+  - cilium-loadbalancers.yaml

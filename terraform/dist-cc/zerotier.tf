@@ -11,6 +11,7 @@ resource "zerotier_network" "zt_homelab" {
   }
 
   route {
+    # The Cilium LoadBalancer pool (10.242.0.200-10.242.0.250) is on this link.
     target = "10.242.0.0/24"
   }
 }
@@ -26,4 +27,7 @@ resource "zerotier_member" "zerotier_node_network_membership" {
   member_id      = zerotier_identity.zerotier_node_identity[each.key].id
   authorized     = true
   ip_assignments = [local.zerotier_node_ips[each.key]]
+
+  # ZeroTier sends ARP for unassigned service VIPs to bridge members.
+  allow_ethernet_bridging = true
 }
