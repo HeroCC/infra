@@ -24,6 +24,8 @@ data:
     HC1.json: |
         {
           "Enabled": true,
+          "EnableFreePackages": true,
+          "FreePackagesFilters": [{ "NoCostOnly": true, "IgnoreFreeWeekends": true }],
           "SteamLogin": "heroicbot1",
           "PasswordFormat": 1,
           "SteamPassword": "toNKb0hdWcdcT8/ETB/ykUIocovmQoWmN4Q5MW3BvNwwAvVhEDpWIB4FXtVs9+KX",
@@ -33,6 +35,8 @@ data:
     HC2.json: |
         {
           "Enabled": true,
+          "EnableFreePackages": true,
+          "FreePackagesFilters": [{ "NoCostOnly": true, "IgnoreFreeWeekends": true }],
           "SteamLogin": "heroicb2",
           "PasswordFormat": 1,
           "SteamPassword": "toNKb0hdWcdcT8/ETB/ykUIocovmQoWmN4Q5MW3BvNwwAvVhEDpWIB4FXtVs9+KX",
@@ -42,6 +46,8 @@ data:
     HC3.json: |
         {
           "Enabled": true,
+          "EnableFreePackages": true,
+          "FreePackagesFilters": [{ "NoCostOnly": true, "IgnoreFreeWeekends": true }],
           "SteamLogin": "stheamy3",
           "PasswordFormat": 1,
           "SteamPassword": "toNKb0hdWcdcT8/ETB/ykUIocovmQoWmN4Q5MW3BvNwwAvVhEDpWIB4FXtVs9+KX",
@@ -70,6 +76,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1vh73cy3hwh7e6hvm0wq5y2dl6l4avch3vqkawvqec9dtzawvd58qwsg98a
     encrypted_suffix: .maFile
-    lastmodified: "2026-12-24T06:38:27Z"
-    mac: ENC[AES256_GCM,data:C9MnQYiUAOMGY2ZEvq5PQ2OHRBmjOlTZN2eV8VDaEjcRRaUL+V4ognWpN7T0efDz9cSwKZ0DtOOZL7o3T+6V30oDuczVCWm907UBdcA7YAMVIQsvoxHAH/q6Ur+oag38Cd+OdVabRzXxAPtnsrhdfRDPdz/zXU/F77nBMoC3mNU=,iv:bhwdi1uLUbHEXpFU/zhZhNlTXGo4piBHl5FBadz4XNs=,tag:35iEtMxFlieQ5ICPCE9YvA==,type:str]
+    lastmodified: "2026-12-24T06:42:10Z"
+    mac: ENC[AES256_GCM,data:NAeJp2t3dWpYHmMFyqESmEsIl8ffYqcEAZwZDdjdN2IrwzOXEsnnKrnZrH6o3We0o2cLW1Q/rKM6G0N1nrBbBnmJ/3SH7osKflnz3W00L07UT64o4C8Wa+/6MK5zgOdgkSt+us64qXy12UkbdpiTCMneIVSESsfG4B1T+WFq0Q8=,iv:EhJHMo3/EU+k1lXijQqEr1i86iRuYDX3stTEYuWPtFA=,tag:QDSRrX4RawKma7I8sPo+YA==,type:str]
     version: 3.13.3
