@@ -16,12 +16,8 @@ resource "openstack_compute_instance_v2" "csail_nodes" {
     ignore_changes = [image_id, user_data]
   }
 
-  depends_on = [
-    openstack_networking_router_interface_v2.attach_router_to_subnet,
-  ]
-
   network {
-    name = openstack_networking_network_v2.csail_ccdist_network.name
+    uuid = data.openstack_networking_network_v2.csail_inet.id
   }
 
   metadata = {
