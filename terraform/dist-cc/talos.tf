@@ -55,6 +55,18 @@ data "talos_machine_configuration" "node" {
       ]
     })
     ], each.value.role == "controlplane" ? concat([
+      yamlencode({
+        apiVersion = "v1alpha1"
+        kind       = "VolumeConfig"
+        name       = "ETCD"
+        provisioning = {
+          diskSelector = {
+            # Nova supplies the volume ID as the serial. Virtio-blk keeps its first 20 characters.
+            match = "disk.serial.startsWith(${jsonencode(substr(openstack_blockstorage_volume_v3.etcd[each.key].id, 0, 20))})"
+          }
+          minSize = "2GiB"
+        }
+      }),
       # Expose authenticated HTTPS metrics to the Datadog node Agent.
       yamlencode({
         apiVersion = "v1alpha1"

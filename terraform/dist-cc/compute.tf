@@ -13,7 +13,35 @@ resource "openstack_compute_instance_v2" "csail_nodes" {
   # These are creation-time inputs. Talos manages existing nodes in place;
   # changing the OS version or machine config must not recreate their VMs.
   lifecycle {
-    ignore_changes = [image_id, user_data]
+    ignore_changes = [image_id, user_data, block_device[0].uuid]
+  }
+
+  # Attach etcd storage before the first boot, when Talos chooses its disk layout.
+  dynamic "block_device" {
+    for_each = each.value.role == "controlplane" ? [
+      {
+        uuid                  = openstack_images_image_v2.talos.id
+        source_type           = "image"
+        destination_type      = "local"
+        boot_index            = 0
+        delete_on_termination = true
+      },
+      {
+        uuid                  = openstack_blockstorage_volume_v3.etcd[each.key].id
+        source_type           = "volume"
+        destination_type      = "volume"
+        boot_index            = -1
+        delete_on_termination = false
+      },
+    ] : []
+
+    content {
+      uuid                  = block_device.value.uuid
+      source_type           = block_device.value.source_type
+      destination_type      = block_device.value.destination_type
+      boot_index            = block_device.value.boot_index
+      delete_on_termination = block_device.value.delete_on_termination
+    }
   }
 
   network {
