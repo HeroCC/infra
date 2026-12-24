@@ -11,6 +11,16 @@ data:
           "s_SteamOwnerID": "76561198078125364",
           "SteamTokenDumperPluginEnabled": true
         }
+    IPC.config: |
+        {
+          "Kestrel": {
+            "Endpoints": {
+              "HTTP": {
+                "Url": "http://*:1242"
+              }
+            }
+          }
+        }
     HC1.json: |
         {
           "Enabled": true,
