@@ -3,6 +3,9 @@ kind: HelmRelease
 metadata:
   name: datadog-operator
   namespace: datadog
+  annotations:
+    # Keep the release while Flux transfers it from apps to flux-extras.
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   interval: 30m
   chart:
