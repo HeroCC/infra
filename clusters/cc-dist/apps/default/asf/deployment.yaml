@@ -22,10 +22,10 @@ spec:
         image: alpine:3.23
         env:
           - name: FREEPACKAGES_VERSION
-            # renovate: datasource=github-releases depName=Citrinate/FreePackages
+            # renovate: datasource=github-releases depName=Citrinate/FreePackages versioning=semver-extended
             value: "1.7.2.4"
           - name: AUTOCLAIMSTICKERS_VERSION
-            # renovate: datasource=github-releases depName=DevSplash/ASFAutoClaimStickers
+            # renovate: datasource=github-releases depName=DevSplash/ASFAutoClaimStickers versioning=semver-extended
             value: "1.0.2.4"
         command:
           - /bin/sh
