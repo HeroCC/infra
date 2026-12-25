@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: asf
-        image: justarchi/archisteamfarm:7.0.0.12
+        image: justarchi/archisteamfarm:7.0.1.8
         env:
           - name: "ASF_ARGS"
             value: "--no-config-migrate"
