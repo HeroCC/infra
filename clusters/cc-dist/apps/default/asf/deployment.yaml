@@ -17,6 +17,28 @@ spec:
       labels:
         app: asf
     spec:
+      initContainers:
+      - name: install-freepackages
+        image: alpine:3.23
+        env:
+          - name: FREEPACKAGES_VERSION
+            # renovate: datasource=github-releases depName=Citrinate/FreePackages
+            value: "1.7.2.4"
+        command:
+          - /bin/sh
+          - -ec
+          - |
+            apk add --no-cache curl ca-certificates
+            archive=$(mktemp)
+            trap 'rm -f "$archive"' EXIT
+            curl --fail --silent --show-error --location --retry 3 \
+              --output "$archive" \
+              "https://github.com/Citrinate/FreePackages/releases/download/$FREEPACKAGES_VERSION/FreePackages.zip"
+            mkdir -p /plugins/FreePackages
+            unzip -o "$archive" -d /plugins/FreePackages
+        volumeMounts:
+          - name: asf-plugins
+            mountPath: /plugins
       containers:
       - name: asf
         image: justarchi/archisteamfarm:7.0.0.12
@@ -32,7 +54,12 @@ spec:
           - name: asf-config-vol
             mountPath: /app/config
             readOnly: false
+          - name: asf-plugins
+            mountPath: /app/plugins/FreePackages
+            subPath: FreePackages
       volumes:
+        - name: asf-plugins
+          emptyDir: {}
         - name: asf-config-vol
           projected:
             sources:
