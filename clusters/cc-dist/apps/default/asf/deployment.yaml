@@ -66,11 +66,7 @@ spec:
             mountPath: /app/config
             readOnly: false
           - name: asf-plugins
-            mountPath: /app/plugins/FreePackages
-            subPath: FreePackages
-          - name: asf-plugins
-            mountPath: /app/plugins/AutoClaimStickers
-            subPath: AutoClaimStickers
+            mountPath: /app/plugins
       volumes:
         - name: asf-plugins
           emptyDir: {}
