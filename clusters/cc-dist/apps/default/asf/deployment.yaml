@@ -19,7 +19,7 @@ spec:
     spec:
       initContainers:
       - name: install-asf-plugins
-        image: alpine:3.23
+        image: alpine:3.25
         env:
           - name: FREEPACKAGES_VERSION
             # renovate: datasource=github-releases depName=Citrinate/FreePackages versioning=semver-extended
