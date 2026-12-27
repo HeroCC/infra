@@ -35,9 +35,7 @@ spec:
     podSecurityContext:
       fsGroup: 65532
     persistence:
-      enabled: true
-      storageClass: cinder-csail
-      size: 1Gi
+      enabled: false
     env:
       - name: CF_DNS_API_TOKEN
         valueFrom:
