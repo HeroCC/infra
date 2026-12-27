@@ -71,7 +71,7 @@ spec:
               # The upstream binary requests this capability at exec time.
               add: [NET_BIND_SERVICE]
         - name: etcd
-          image: registry.k8s.io/etcd:3.6.8-0
+          image: registry.k8s.io/etcd:3.7.5-0
           command: [/usr/local/bin/etcd]
           args:
             - --data-dir=/data/etcd
