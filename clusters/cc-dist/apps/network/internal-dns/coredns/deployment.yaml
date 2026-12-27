@@ -1,0 +1,137 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: internal-dns
+  namespace: network
+data:
+  Corefile: |
+    int.distcc.${SECRET_DOMAIN}:1053 {
+        errors
+        health
+        reload
+        hosts {
+            10.242.0.200 dns.int.distcc.${SECRET_DOMAIN}
+            no_reverse
+            fallthrough
+        }
+        etcd {
+            path /skydns
+            endpoint http://127.0.0.1:2379
+        }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: internal-dns
+  namespace: network
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: internal-dns
+  template:
+    metadata:
+      labels:
+        app: internal-dns
+    spec:
+      serviceAccountName: internal-dns
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: coredns
+          image: registry.k8s.io/coredns/coredns:v1.14.1
+          args: [-conf, /etc/coredns/Corefile]
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          volumeMounts:
+            - name: config
+              mountPath: /etc/coredns
+              readOnly: true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+              # The upstream binary requests this capability at exec time.
+              add: [NET_BIND_SERVICE]
+        - name: etcd
+          image: registry.k8s.io/etcd:3.6.8-0
+          command: [/usr/local/bin/etcd]
+          args:
+            - --data-dir=/data/etcd
+            - --listen-client-urls=http://127.0.0.1:2379
+            - --advertise-client-urls=http://127.0.0.1:2379
+            - --listen-peer-urls=http://127.0.0.1:2380
+            - --initial-advertise-peer-urls=http://127.0.0.1:2380
+            - --initial-cluster=default=http://127.0.0.1:2380
+            - --auto-compaction-retention=1h
+          readinessProbe:
+            exec:
+              command: [/usr/local/bin/etcdctl, endpoint, health]
+          volumeMounts:
+            - name: records
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              memory: 192Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+        - name: external-dns
+          image: registry.k8s.io/external-dns/external-dns:v0.24.0
+          args:
+            - --log-format=json
+            - --source=ingress
+            - --ingress-class=traefik-internal
+            - --annotation-prefix=internal-dns.${SECRET_DOMAIN}/
+            - --domain-filter=int.distcc.${SECRET_DOMAIN}
+            - --target-net-filter=10.242.0.192/26
+            - --exclude-record-types=CNAME
+            - --provider=coredns
+            - --coredns-prefix=/skydns/
+            - --registry=noop
+            - --policy=sync
+            - --interval=1m
+            - --events
+          env:
+            - name: ETCD_URLS
+              value: http://127.0.0.1:2379
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 192Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      volumes:
+        - name: config
+          configMap:
+            name: internal-dns
+        # ExternalDNS rebuilds the zone from Ingresses after pod replacement.
+        - name: records
+          emptyDir: {}

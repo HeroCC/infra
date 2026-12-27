@@ -30,6 +30,7 @@ spec:
             - --source=service
             - --provider=cloudflare
             - --domain-filter=${SECRET_DOMAIN}
+            - --exclude-domains=int.distcc.${SECRET_DOMAIN}
             - --ingress-class=traefik-tunnel
             - --annotation-prefix=external-dns.kubernetes.io/
             - --registry=txt

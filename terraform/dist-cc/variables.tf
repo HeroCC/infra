@@ -4,6 +4,11 @@ variable "zerotier_central_token" {
   type      = string
 }
 
+variable "secret_domain" {
+  description = "Base DNS domain, matching Flux's SECRET_DOMAIN substitution variable."
+  type        = string
+}
+
 variable "sops_age_key" {
   description = "Dedicated software age identity for Flux SOPS decryption. Stored in Terraform state and Talos machine configuration."
   sensitive   = true

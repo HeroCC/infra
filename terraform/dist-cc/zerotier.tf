@@ -10,6 +10,11 @@ resource "zerotier_network" "zt_homelab" {
     end   = "10.242.0.20"
   }
 
+  dns {
+    domain  = "int.distcc.${var.secret_domain}"
+    servers = ["10.242.0.200"] # Cilium VIP of network/internal-dns
+  }
+
   route {
     # The Cilium LoadBalancer pool (10.242.0.200-10.242.0.250) is on this link.
     target = "10.242.0.0/24"
