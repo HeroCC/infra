@@ -4,7 +4,7 @@ metadata:
   name: asf
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.middlewares: network-tunnel-basic-auth@kubernetescrd
 spec:
   ingressClassName: traefik-internal

@@ -28,7 +28,31 @@ spec:
       enabled: true
       format: json
     deployment:
-      replicas: 2
+      replicas: 1
+    # Traefik's local ACME state supports a single writer.
+    updateStrategy:
+      type: Recreate
+    podSecurityContext:
+      fsGroup: 65532
+    persistence:
+      enabled: true
+      storageClass: cinder-csail
+      size: 1Gi
+    env:
+      - name: CF_DNS_API_TOKEN
+        valueFrom:
+          secretKeyRef:
+            name: cloudflare-api-token
+            key: api-token
+    certificatesResolvers:
+      letsencrypt:
+        acme:
+          storage: /data/acme.json
+          dnsChallenge:
+            provider: cloudflare
+            resolvers:
+              - 1.1.1.1:53
+              - 1.0.0.1:53
     service:
       spec:
         type: LoadBalancer
@@ -58,9 +82,23 @@ spec:
         namespaces:
           - network
     ports:
+      web:
+        http:
+          redirections:
+            entryPoint:
+              to: websecure
+              scheme: https
+              permanent: true
       websecure:
+        asDefault: true
         expose:
-          default: false
+          default: true
+        http:
+          tls:
+            enabled: true
+            certResolver: letsencrypt
+            domains:
+              - main: "*.int.distcc.${SECRET_DOMAIN}"
     resources:
       requests:
         cpu: 10m
