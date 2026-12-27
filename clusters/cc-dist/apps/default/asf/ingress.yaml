@@ -4,13 +4,12 @@ metadata:
   name: asf
   namespace: default
   annotations:
-    external-dns.kubernetes.io/target: distcc.${SECRET_DOMAIN}
     traefik.ingress.kubernetes.io/router.entrypoints: web
-    traefik.ingress.kubernetes.io/router.middlewares: network-tunnel-auth@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: network-tunnel-basic-auth@kubernetescrd
 spec:
-  ingressClassName: traefik-tunnel
+  ingressClassName: traefik-internal
   rules:
-    - host: asf.${SECRET_DOMAIN}
+    - host: asf.int.distcc.${SECRET_DOMAIN}
       http:
         paths:
           - path: /
